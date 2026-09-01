@@ -12,6 +12,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Add `WOODPECKER_GRPC_SECRET` for the server to keep the gRPC JWT secret across restarts
 - Remove agent only `WOODPECKER_GRPC_SECURE` and `WOODPECKER_GRPC_VERIFY` from the server compose file
 - Rename deprecated `WOODPECKER_CONFIG_SERVICE_ENDPOINT` to `WOODPECKER_CONFIG_EXTENSION_ENDPOINT`
+- Fix traefik labels for server, web and gRPC routers overwrote each other and gRPC missed the `h2c` scheme
+- Fix gRPC redirect router pointing at the web service
 - Set `WOODPECKER_FORCE_IGNORE_SERVICE_FAILURE=false` to adopt the v4.0.0 behaviour, failing services now fail the pipeline
 
 ## [1.1.4] - 2025-03-25

@@ -58,7 +58,7 @@ services:
 
       - "traefik.http.routers.${COMPOSE_PROJECT_NAME}-grpc.rule=Host(`grpc-${COMPOSE_SERVER_DOMAIN}`)"
       - "traefik.http.routers.${COMPOSE_PROJECT_NAME}-grpc.entrypoints=web"
-      - "traefik.http.routers.${COMPOSE_PROJECT_NAME}-grpc.service=${COMPOSE_PROJECT_NAME}"
+      - "traefik.http.routers.${COMPOSE_PROJECT_NAME}-grpc.service=${COMPOSE_PROJECT_NAME}-grpc"
       - "traefik.http.routers.${COMPOSE_PROJECT_NAME}-grpc.middlewares=redirect-to-https"
 
       - "traefik.http.routers.${COMPOSE_PROJECT_NAME}-grpcs.rule=Host(`grpc-${COMPOSE_SERVER_DOMAIN}`)"
