@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- Add `docker-compose.agent.dmz.yml`: DMZ agents get the mandatory label `!zone=DMZ`, so they take only workflows
+  with `zone: DMZ`, and they leave the `frontend` network
+
 ## [1.1.4] - 2025-03-25
 
 - Fix `depends_on` reset not respected by `extends`, sp must be duplicated

@@ -1,0 +1,38 @@
+# Agents in the DMZ. Use with docker-compose.agent.yml and
+# docker-compose.agent.standalone.yml:
+#
+#   COMPOSE_FILE=docker-compose.agent.yml:docker-compose.agent.standalone.yml:docker-compose.agent.dmz.yml
+#
+# "!zone=DMZ": a workflow must set the label "zone: DMZ" for these agents to
+# take it. Without the "!", a workflow with no labels matches every agent, and
+# CI workflows (pull request code) run in the DMZ.
+#
+# The agents leave the frontend network: they need only an outbound connection
+# to the gRPC endpoint of the server. The steps run on their own networks.
+#
+# Each service is set again, because "extends" does not apply overrides from
+# other files (see 1.1.4 in CHANGELOG.md).
+services:
+  woodpecker-agent-1:
+    environment:
+      - WOODPECKER_AGENT_LABELS=!zone=DMZ
+    networks: !override
+      - app
+
+  woodpecker-agent-2:
+    environment:
+      - WOODPECKER_AGENT_LABELS=!zone=DMZ
+    networks: !override
+      - app
+
+  woodpecker-agent-3:
+    environment:
+      - WOODPECKER_AGENT_LABELS=!zone=DMZ
+    networks: !override
+      - app
+
+  woodpecker-agent-4:
+    environment:
+      - WOODPECKER_AGENT_LABELS=!zone=DMZ
+    networks: !override
+      - app
