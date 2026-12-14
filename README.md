@@ -29,6 +29,21 @@ The server uses the image `woodpeckerci/woodpecker-server:${COMPOSE_SERVER_TAG}`
 - Database: MySQL or MariaDB through `WOODPECKER_DATABASE_DATASOURCE`.
 - Login: GitHub OAuth. Only members of the `WOODPECKER_ORGS` organizations can log in.
 
+This diagram shows how Traefik sends requests from users and agents to the server.
+
+```mermaid
+flowchart LR
+    user[Browser] -->|"HTTPS COMPOSE_SERVER_DOMAIN"| traefik[Traefik on frontend network]
+    agent[Agent] -->|"gRPC over HTTPS grpc-COMPOSE_SERVER_DOMAIN:443"| traefik
+    traefik -->|"HTTP port 8000"| web["woodpecker: web UI"]
+    traefik -->|"h2c port 9000"| grpc["woodpecker: gRPC"]
+    web --- server[woodpecker-server]
+    grpc --- server
+    server --> db[(External MySQL or MariaDB)]
+    server --> data[".docker/data/server"]
+    server -->|OAuth| github[GitHub]
+```
+
 ### Agents
 
 The agents use the image `woodpeckerci/woodpecker-agent:${COMPOSE_AGENT_TAG}`.
@@ -97,6 +112,13 @@ docker compose -f docker-compose.agent.yml -f docker-compose.agent.standalone.ym
 1. Set the new version in `COMPOSE_SERVER_TAG` and `COMPOSE_AGENT_TAG`.
 2. Pull the new images.
 3. Run `up --detach` again with the same compose files.
+
+This diagram shows the update steps.
+
+```mermaid
+flowchart LR
+    tags["Set COMPOSE_SERVER_TAG and COMPOSE_AGENT_TAG"] --> pull["docker compose pull"] --> up["docker compose up --detach"]
+```
 
 ## Monitoring
 
